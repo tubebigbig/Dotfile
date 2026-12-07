@@ -1,0 +1,8 @@
+# lazygit 設定（由 Dotfile repo 管理，install.sh 會連到 lazygit 讀的位置）
+git:
+  diffRenderers:
+    # delta：有語法高亮的 diff，亮色 / 暗色跟著終端機背景
+    - command: delta --{{colorScheme}} --paging=never
+    # 按 | 可以切回 git 原本的 diff
+    - type: rawGit
+      name: git

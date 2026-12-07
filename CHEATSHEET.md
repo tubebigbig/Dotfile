@@ -192,7 +192,7 @@ Inside any popup: `V` + `y` copies to the clipboard, `q` closes.
 
 | Key | Action |
 |-----|--------|
-| `<leader>gg` | lazygit |
+| `<leader>gg` | lazygit (diffs shown by delta; the pipe key switches to git's plain diff) |
 | `<leader>gv` | Review all uncommitted changes side by side (Diffview, `q` closes) (custom) |
 | `<leader>gV` | History of this file (Diffview) (custom) |
 | `]h` / `[h` | Next / previous changed hunk |
@@ -275,18 +275,22 @@ Typical layout: `Cmd+D` to split, `nvim` on the left, `claude` on the right, `/i
 
 | Key / command | Action |
 |---------------|--------|
+| `Tab` | Completion menu you can type to filter (fzf-tab); `<` / `>` switch groups |
 | `C-r` | Fuzzy search command history (fzf) |
-| `C-t` | Insert a file path (fzf) |
-| `Opt+c` | cd into a folder (fzf) |
+| `C-t` | Insert a file path, with a preview (fzf) |
+| `Opt+c` | cd into a folder, with a preview (fzf) |
 | `nvim **<Tab>` | Fuzzy-complete a path for any command |
+| `z <word>` / `zi` | Jump to a folder you've visited (`z baha`) / pick one from a list (zoxide) |
 | `→` | Accept the grey autosuggestion |
 | `cheat [word]` | This sheet, or only the lines matching a word |
 | `vim` | Runs `nvim` |
-| `ll` | `ls -al` |
+| `ll` / `lt` | List files with git status and icons / two-level tree (eza) |
+| `bat <file>` | Show a file with syntax highlighting |
 | `gst` `ga` `gaa` `gcmsg` | git status / add / add all / commit -m |
 | `gco` `gcb` `gsw` | git checkout / checkout -b / switch |
 | `gl` `gp` `gpm` | git pull / push / push to main |
 | `gd` `glg` `glog` | git diff / graph of all branches / short log graph |
+| `git diff` / `git show` | Shown by delta: syntax colors, `n` / `N` jump between files |
 
 ## Maintenance
 

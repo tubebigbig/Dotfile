@@ -70,7 +70,7 @@ preflight() {
   [[ "$(uname -s)" == "Darwin" ]] || die "This script is for macOS."
   [[ $EUID -ne 0 ]] || die "Don't run with sudo; it asks for your password when needed."
   local f
-  for f in .zshrc .zprofile .gitconfig .tmux.conf .config/nvim/init.lua .config/ghostty/config.ghostty Brewfile; do
+  for f in .zshrc .zprofile .gitconfig .tmux.conf .config/nvim/init.lua .config/ghostty/config.ghostty .config/lazygit/config.yml Brewfile; do
     [[ -e "$DOTFILES/$f" ]] || die "Missing $DOTFILES/$f. Is this the Dotfile repo?"
   done
   ok "macOS $(sw_vers -productVersion), repo at $DOTFILES"
@@ -187,6 +187,7 @@ install_ohmyzsh() {
   clone_if_missing https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
   clone_if_missing https://github.com/zsh-users/zsh-autosuggestions.git "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
   clone_if_missing https://github.com/zsh-users/zsh-syntax-highlighting.git "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
+  clone_if_missing https://github.com/Aloxaf/fzf-tab.git "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
   local login_shell
   login_shell="$(dscl . -read "/Users/$(id -un)" UserShell 2>/dev/null | awk '{print $2}' || true)"
   if [[ "$login_shell" == /* && "$login_shell" != */zsh ]]; then
@@ -234,6 +235,8 @@ link_configs() {
       backup "$extra"
     fi
   done
+  # lazygit 在 macOS 讀這個位置（nvim 裡的 <leader>gg 也會讀）
+  link .config/lazygit/config.yml "$HOME/Library/Application Support/lazygit/config.yml"
 }
 
 # ---------- 6. Node.js（nvm） ----------

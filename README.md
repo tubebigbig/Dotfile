@@ -30,11 +30,11 @@ Every step checks first and skips what is already done, so it is safe to run aga
 
 | Step | Details |
 |------|---------|
-| Homebrew packages | [Brewfile](Brewfile): tmux, neovim, lazygit, gh, ripgrep, fd, fzf, tree-sitter-cli, Ghostty, Iosevka Nerd Font |
+| Homebrew packages | [Brewfile](Brewfile): tmux, neovim, lazygit, gh, ripgrep, fd, fzf, tree-sitter-cli, git-delta, bat, eza, zoxide, Ghostty, Iosevka Nerd Font |
 | Git identity | Your existing `~/.gitconfig` is copied to `~/.gitconfig.local` (name, email, signing key stay out of this public repo) |
-| Oh My Zsh | Plus zsh-autosuggestions and zsh-syntax-highlighting |
+| Oh My Zsh | Plus zsh-autosuggestions, zsh-syntax-highlighting and fzf-tab |
 | Config links | Symlinks into this repo; anything already there is moved to `~/.dotfiles-backup/<time>/` |
-| Node.js | nvm + latest LTS (Mason language servers and Prettier need it) |
+| Node.js | nvm + latest LTS (Mason language servers and Prettier need it). New shells only put the default Node on `PATH`; nvm itself loads the first time you run `nvm` |
 | tmux plugins | TPM, tmux-sensible, resurrect, continuum, vim-tmux-navigator |
 | Neovim | Plugins pinned by `lazy-lock.json`, Treesitter parsers, Mason language servers and tools |
 | Claude Code | Installs it if missing; turns on the terminal bell and tmux true color in `~/.claude/settings.json` |
@@ -55,6 +55,7 @@ Options:
 | `~/.gitconfig` | [.gitconfig](.gitconfig) (includes `~/.gitconfig.local`) |
 | `~/.config/nvim` | [.config/nvim](.config/nvim) |
 | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` | [.config/ghostty/config.ghostty](.config/ghostty/config.ghostty) |
+| `~/Library/Application Support/lazygit/config.yml` | [.config/lazygit/config.yml](.config/lazygit/config.yml) |
 
 Because they are links, editing a config (Cmd+, in Ghostty, `<leader>fc` in nvim) edits this repo. Commit and push, then `git pull` on other machines.
 Updating nvim plugins rewrites `.config/nvim/lazy-lock.json`; commit it so every machine gets the same versions.
@@ -101,6 +102,14 @@ return {
 # ~/.zshrc.local
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6f7f7a'
 export FZF_DEFAULT_OPTS="--color=light"
+export BAT_THEME="gruvbox-light"
+```
+
+```ini
+# ~/.gitconfig.local (diff colors in git and lazygit)
+[delta]
+	light = true
+	syntax-theme = gruvbox-light
 ```
 
 Then reload Ghostty (`Cmd+Shift+,`) and tmux (`prefix r`), run `exec zsh`, and restart nvim. In Claude Code, run `/theme`.

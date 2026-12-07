@@ -5,8 +5,35 @@
 	co = checkout
 [core]
 	editor = nvim
+	# diff、log -p、show 用 delta 顯示（語法高亮；n / N 跳到下一個 / 上一個檔案）
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
 [init]
 	defaultBranch = main
+[push]
+	# 新分支第一次 push 自動設定 upstream，不用再打 -u origin <分支>
+	autoSetupRemote = true
+[fetch]
+	# fetch 時順便清掉遠端已經刪除的分支
+	prune = true
+[rerere]
+	# 記住解過的衝突，rebase 再碰到一樣的衝突會自動套用
+	enabled = true
+[diff]
+	# 程式碼搬動時比較好讀的 diff 演算法
+	algorithm = histogram
+[merge]
+	# 衝突標記多顯示共同祖先的版本，看得出兩邊各改了什麼
+	conflictstyle = zdiff3
+[rebase]
+	# rebase 前自動 stash 還沒 commit 的改動，結束後放回來
+	autoStash = true
+[branch]
+	# git branch 依最近 commit 時間排序
+	sort = -committerdate
 # 放最後：~/.gitconfig.local 的設定會蓋過上面的
 [include]
 	path = ~/.gitconfig.local
