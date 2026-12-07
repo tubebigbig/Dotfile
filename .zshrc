@@ -35,6 +35,8 @@ fi
 # =====================
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
+# 自動補全的灰色提示字：預設 fg=8 在 TokyoNight 配色裡幾乎跟背景同色、看不到，改用較亮的 #737aa2
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#737aa2'
 # zsh-syntax-highlighting 官方建議放最後，才能幫其他外掛的指令上色
 plugins=(
   git
