@@ -70,6 +70,7 @@ Updating nvim plugins rewrites `.config/nvim/lazy-lock.json`; commit it so every
 | `~/.ghostty.local` | Ghostty overrides, e.g. another `theme` |
 | `~/.tmux.conf.local` | tmux overrides; the status bar colors are the `@thm_*` options in [.tmux.conf](.tmux.conf) |
 | `~/.nvim.local.lua` | Extra lazy.nvim specs, e.g. another colorscheme |
+| `~/.projects.local` | Folders the project switcher lists, one per line, `*` allowed (default `~/project/*`) |
 
 Each file is read after the shared config, so its settings win. A missing file is skipped.
 
@@ -117,5 +118,6 @@ Then reload Ghostty (`Cmd+Shift+,`) and tmux (`prefix r`), run `exec zsh`, and r
 ## Other files
 
 - `bin/cheat`: the `cheat` command (also `Ctrl+B` then `Shift+K` in tmux).
+- `bin/proj`: the project switcher (`Cmd+J`, `Ctrl+B` then `f`, or `proj`). It lists open tmux sessions, the folders in `~/.projects.local` (most-used first, via zoxide) and their git worktrees; picking one switches to its session or opens a new one with a shell.
 - `scripts/nvim-bootstrap.lua`: installs Treesitter parsers and Mason tools in headless nvim.
 - `.bashrc`, `.bash_profile`, `git-prompt.sh`, `.vimrc`, `.vimrc.local`, `.vim/`, `legacy/nvim-coc/`: the old bash / Vim / coc.nvim setup. Kept for reference; `install.sh` does not install them.

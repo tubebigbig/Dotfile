@@ -114,8 +114,8 @@ keybind = cmd+digit_9=text:\x029
 keybind = cmd+k=text:\x02\x0c
 # Cmd+F：在 tmux 捲動紀錄中往回搜尋
 keybind = cmd+f=text:\x02/
-# Cmd+J：切換 tmux 工作階段（session）
-keybind = cmd+j=text:\x02s
+# Cmd+J：專案切換器，選專案或 worktree 就切到它的 tmux 工作階段（session）
+keybind = cmd+j=text:\x02f
 
 # =====================
 #  本機設定：~/.ghostty.local（不在 git 裡，例如換主題），會蓋過上面的設定

@@ -17,7 +17,7 @@ Notation: `Cmd` = ⌘, `Opt` = ⌥ (works as Alt), `C-x` = Ctrl+x, `<leader>` = 
 | `Cmd+Shift+[` / `Cmd+Shift+]` | Previous / next tmux window |
 | `Cmd+K` | Clear screen and tmux scrollback |
 | `Cmd+F` | Search the scrollback (`n`/`N` next/prev, `q` exits) |
-| `Cmd+J` | Switch tmux session |
+| `Cmd+J` | Switch project: pick an open session, a project or a git worktree; a new one opens in its own session |
 | ``Cmd+` `` | Drop-down terminal from any app (needs Accessibility permission) |
 | `Cmd+,` / `Cmd+Shift+,` | Open / reload the Ghostty config |
 | `Shift`+drag | Native text selection (plain drag selects inside tmux and copies on release) |
@@ -38,7 +38,8 @@ Notation: `Cmd` = ⌘, `Opt` = ⌥ (works as Alt), `C-x` = Ctrl+x, `<leader>` = 
 | `prefix x` | Kill pane |
 | `prefix ,` / `prefix $` | Rename window / session |
 | `prefix w` | Tree of all sessions and windows |
-| `prefix s` | Choose session |
+| `prefix f` | Project switcher (same as `Cmd+J`) |
+| `prefix s` | Choose session (tmux's built-in tree) |
 | `prefix d` | Detach (the session keeps running) |
 | Mouse | Click a pane, drag a border to resize, scroll to browse history |
 
@@ -281,6 +282,7 @@ Typical layout: `Cmd+D` to split, `nvim` on the left, `claude` on the right, `/i
 | `Opt+c` | cd into a folder, with a preview (fzf) |
 | `nvim **<Tab>` | Fuzzy-complete a path for any command |
 | `z <word>` / `zi` | Jump to a folder you've visited (`z baha`) / pick one from a list (zoxide) |
+| `proj` / `proj <folder>` | Project switcher / open that folder in its own tmux session (`proj .`) |
 | `→` | Accept the grey autosuggestion |
 | `cheat [word]` | This sheet, or only the lines matching a word |
 | `vim` | Runs `nvim` |
@@ -303,5 +305,6 @@ Typical layout: `Cmd+D` to split, `nvim` on the left, `claude` on the right, `/i
 | Update tmux plugins | `prefix U` |
 | Machine-only settings | `~/.zshrc.local`, `~/.zprofile.local`, `~/.gitconfig.local` (not in git) |
 | Machine-only theme | `~/.ghostty.local`, `~/.tmux.conf.local`, `~/.nvim.local.lua` (example in README) |
+| Folders `Cmd+J` lists | `~/.projects.local`, one path per line, `*` allowed (default `~/project/*`) |
 | Turn off auto-tmux | `export NO_TMUX=1` in `~/.zprofile.local` |
 | Restore old configs | Backups are in `~/.dotfiles-backup/<time>/` |
