@@ -66,6 +66,44 @@ Updating nvim plugins rewrites `.config/nvim/lazy-lock.json`; commit it so every
 | `~/.zshrc.local` | Work aliases, tokens, extra PATH entries |
 | `~/.zprofile.local` | Login settings, e.g. `export NO_TMUX=1` to stop auto-starting tmux |
 | `~/.gitconfig.local` | `user.name`, `user.email`, `user.signingkey`, `safe.directory` |
+| `~/.ghostty.local` | Ghostty overrides, e.g. another `theme` |
+| `~/.tmux.conf.local` | tmux overrides; the status bar colors are the `@thm_*` options in [.tmux.conf](.tmux.conf) |
+| `~/.nvim.local.lua` | Extra lazy.nvim specs, e.g. another colorscheme |
+
+Each file is read after the shared config, so its settings win. A missing file is skipped.
+
+### Example: a light theme on one machine
+
+The repo stays dark (TokyoNight). To switch one machine to Everforest Light:
+
+```ini
+# ~/.ghostty.local
+theme = Everforest Light Med
+background-opacity = 1
+```
+
+```tmux
+# ~/.tmux.conf.local (set every @thm_* option and the *-style options you want to change)
+set -g @thm_session "#3a94c5"
+set -g @thm_text    "#5c6a72"
+set -g status-style "bg=default,fg=#5c6a72"
+```
+
+```lua
+-- ~/.nvim.local.lua (everforest is already in the shared plugin list)
+return {
+  { "sainnhe/everforest", init = function() vim.o.background = "light" end },
+  { "LazyVim/LazyVim", opts = { colorscheme = "everforest" } },
+}
+```
+
+```zsh
+# ~/.zshrc.local
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#6f7f7a'
+export FZF_DEFAULT_OPTS="--color=light"
+```
+
+Then reload Ghostty (`Cmd+Shift+,`) and tmux (`prefix r`), run `exec zsh`, and restart nvim. In Claude Code, run `/theme`.
 
 ## Other files
 

@@ -116,3 +116,8 @@ keybind = cmd+k=text:\x02\x0c
 keybind = cmd+f=text:\x02/
 # Cmd+J：切換 tmux 工作階段（session）
 keybind = cmd+j=text:\x02s
+
+# =====================
+#  本機設定：~/.ghostty.local（不在 git 裡，例如換主題），會蓋過上面的設定
+# =====================
+config-file = ?~/.ghostty.local

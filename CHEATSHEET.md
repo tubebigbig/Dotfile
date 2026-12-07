@@ -298,5 +298,6 @@ Typical layout: `Cmd+D` to split, `nvim` on the left, `claude` on the right, `/i
 | Update Mason tools | `<leader>cm` then `U` |
 | Update tmux plugins | `prefix U` |
 | Machine-only settings | `~/.zshrc.local`, `~/.zprofile.local`, `~/.gitconfig.local` (not in git) |
+| Machine-only theme | `~/.ghostty.local`, `~/.tmux.conf.local`, `~/.nvim.local.lua` (example in README) |
 | Turn off auto-tmux | `export NO_TMUX=1` in `~/.zprofile.local` |
 | Restore old configs | Backups are in `~/.dotfiles-backup/<time>/` |
