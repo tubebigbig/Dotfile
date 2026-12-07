@@ -1,7 +1,12 @@
-[user]
-	name = VictorLiang
+# 由 Dotfile repo 管理（install.sh 會把 ~/.gitconfig 連到這個檔案）
+# 姓名、Email、簽章金鑰、safe.directory 等個人資料放在 ~/.gitconfig.local（不進 git，在最下面載入）
 [alias]
-  				lg = log --all --pretty='format:%d %Cblue%h%Creset %an - %s %C(green)(%ar)%C(reset)' --graph
-          co = checkout
+	lg = log --all --pretty='format:%d %Cblue%h%Creset %an - %s %C(green)(%ar)%C(reset)' --graph
+	co = checkout
 [core]
 	editor = nvim
+[init]
+	defaultBranch = main
+# 放最後：~/.gitconfig.local 的設定會蓋過上面的
+[include]
+	path = ~/.gitconfig.local

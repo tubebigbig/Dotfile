@@ -1,0 +1,118 @@
+# =====================================================
+#  Ghostty 設定：Ghostty + tmux + LazyVim + Claude Code
+#  由 Dotfile repo 管理（install.sh 會把 ~/Library/Application Support/com.mitchellh.ghostty/config.ghostty 連到這個檔案）
+#  重新載入：Cmd+Shift+,    檢查語法：ghostty +validate-config
+#  注意：Ghostty 的註解必須獨立一行，不能寫在設定值後面
+# =====================================================
+
+# =====================
+#  字型
+# =====================
+# Nerd Font 才有 tmux 狀態列、LazyVim 檔案樹用到的圖示（字型由 Brewfile 安裝）
+font-family = Iosevka Nerd Font Mono
+font-size = 14
+
+# =====================
+#  外觀（配色與 LazyVim 的 tokyonight "night" 一致，tmux 狀態列也同色系）
+# =====================
+theme = TokyoNight Night
+background-opacity = 0.8
+background-blur = 20
+# 顯示視窗裝飾 (顯示原生的 Mac 標題列與紅黃綠燈按鈕)
+window-decoration = true
+window-padding-x = 10
+window-padding-y = 6
+window-padding-balance = true
+
+# =====================
+#  系統與鍵盤設定
+# =====================
+# 將 Mac 的 Option 鍵視為 Alt (Meta) 鍵
+# (Tmux、Vim，以及 Claude Code 的 Option+Enter 換行、Option+P 等快捷鍵都需要)
+macos-option-as-alt = true
+
+# 桌面通知
+desktop-notifications = true
+
+# 響鈴：Claude Code 等你回覆、tmux 背景視窗有動靜時會響鈴
+# system = 系統提示音、attention = Dock 圖示跳動、title = 標題加 🔔、border = 邊框閃爍
+bell-features = system,attention,title,border
+
+# Shell 整合（在 tmux 外的 shell 生效）：SSH 到遠端主機時自動安裝 Ghostty 的 terminfo，
+# 避免遠端出現 "unknown terminal type"
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
+
+# =====================
+#  游標與滑鼠設定
+# =====================
+# 打字時自動隱藏滑鼠游標
+mouse-hide-while-typing = true
+
+# 網址連結支援 (按住 Cmd 鍵並點擊網址，可以直接用預設瀏覽器開啟)
+link-url = true
+
+# 在 tmux 裡選取文字：
+#   直接拖曳        → tmux / Claude Code 選取，放開滑鼠就自動複製到剪貼簿
+#   按住 Shift 拖曳 → Ghostty 原生選取，再按 Cmd+C 複製
+
+# =====================
+#  剪貼簿與快捷鍵
+# =====================
+# 啟用貼上保護 (當貼上的內容包含換行符號時，會先詢問確認，防止多行指令意外直接執行)
+clipboard-paste-protection = true
+
+# 設定檔管理
+keybind = cmd+comma=open_config
+keybind = cmd+shift+comma=reload_config
+
+# =====================
+#  下拉式終端機：在任何 App 裡按 Cmd+` 從螢幕上方叫出 / 收起
+#  （第一次使用時 macOS 會要求「輔助使用」權限，請到系統設定允許 Ghostty）
+# =====================
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = top
+quick-terminal-screen = mouse
+quick-terminal-animation-duration = 0.15
+
+# =====================
+#  Cmd 快捷鍵 → tmux
+#  每個 Ghostty 視窗都會自動進入 tmux（見 ~/.zshrc 最上方），
+#  所以分頁、分割、切換都交給 tmux。\x02 = tmux 前綴鍵 Ctrl+B
+# =====================
+# Cmd+T：新增 tmux 視窗（沿用目前資料夾）
+keybind = cmd+t=text:\x02c
+# Cmd+W：關閉目前窗格（tmux 會先問 y/n，避免誤關正在跑的 Claude Code）
+keybind = cmd+w=text:\x02x
+# Cmd+D / Cmd+Shift+D：左右分割 / 上下分割（\x22 是雙引號）
+keybind = cmd+d=text:\x02%
+keybind = cmd+shift+d=text:\x02\x22
+# Cmd+Shift+Enter：放大 / 還原目前窗格
+keybind = cmd+shift+enter=text:\x02z
+# Cmd+Shift+[ / ]：上一個 / 下一個 tmux 視窗
+keybind = cmd+shift+[=text:\x02p
+keybind = cmd+shift+]=text:\x02n
+# Cmd+1..9：跳到第 N 個 tmux 視窗（兩種鍵名都要覆蓋，才會蓋掉 Ghostty 預設的切換分頁）
+keybind = cmd+1=text:\x021
+keybind = cmd+2=text:\x022
+keybind = cmd+3=text:\x023
+keybind = cmd+4=text:\x024
+keybind = cmd+5=text:\x025
+keybind = cmd+6=text:\x026
+keybind = cmd+7=text:\x027
+keybind = cmd+8=text:\x028
+keybind = cmd+9=text:\x029
+keybind = cmd+digit_1=text:\x021
+keybind = cmd+digit_2=text:\x022
+keybind = cmd+digit_3=text:\x023
+keybind = cmd+digit_4=text:\x024
+keybind = cmd+digit_5=text:\x025
+keybind = cmd+digit_6=text:\x026
+keybind = cmd+digit_7=text:\x027
+keybind = cmd+digit_8=text:\x028
+keybind = cmd+digit_9=text:\x029
+# Cmd+K：清除畫面 + 清掉 tmux 捲動紀錄
+keybind = cmd+k=text:\x02\x0c
+# Cmd+F：在 tmux 捲動紀錄中往回搜尋
+keybind = cmd+f=text:\x02/
+# Cmd+J：切換 tmux 工作階段（session）
+keybind = cmd+j=text:\x02s

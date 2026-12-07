@@ -1,0 +1,74 @@
+# Dotfile
+
+My macOS terminal setup: **Ghostty + tmux + LazyVim + Oh My Zsh + Claude Code**, installed with one line.
+
+## New computer
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tubebigbig/Dotfile/main/bootstrap.sh)"
+```
+
+That installs Homebrew (plus Xcode Command Line Tools), clones this repo to `~/Dotfile`, and runs `install.sh`.
+It asks for your Mac password once (Homebrew) and for your git name/email if it can't find them.
+
+Already cloned? Run it directly:
+
+```bash
+~/Dotfile/install.sh
+```
+
+Then:
+
+1. Quit Ghostty (Cmd+Q) and open it again. Every window starts inside tmux.
+2. Give Ghostty Accessibility access (System Settings > Privacy & Security > Accessibility) so the Cmd+` drop-down terminal works.
+3. Run `claude` once to sign in.
+4. Run `cheat` to see every shortcut ([CHEATSHEET.md](CHEATSHEET.md)).
+
+## What `install.sh` does
+
+Every step checks first and skips what is already done, so it is safe to run again (that's also how you update).
+
+| Step | Details |
+|------|---------|
+| Homebrew packages | [Brewfile](Brewfile): tmux, neovim, lazygit, gh, ripgrep, fd, fzf, tree-sitter-cli, Ghostty, Iosevka Nerd Font |
+| Git identity | Your existing `~/.gitconfig` is copied to `~/.gitconfig.local` (name, email, signing key stay out of this public repo) |
+| Oh My Zsh | Plus zsh-autosuggestions and zsh-syntax-highlighting |
+| Config links | Symlinks into this repo; anything already there is moved to `~/.dotfiles-backup/<time>/` |
+| Node.js | nvm + latest LTS (Mason language servers and Prettier need it) |
+| tmux plugins | TPM, tmux-sensible, resurrect, continuum, vim-tmux-navigator |
+| Neovim | Plugins pinned by `lazy-lock.json`, Treesitter parsers, Mason language servers and tools |
+| Claude Code | Installs it if missing; turns on the terminal bell and tmux true color in `~/.claude/settings.json` |
+
+Options:
+
+```bash
+./install.sh --dry-run   # show what would happen, change nothing
+./install.sh --links     # only (re)create the config symlinks
+```
+
+## Links
+
+| In your home folder | Points to |
+|---------------------|-----------|
+| `~/.zshrc`, `~/.zprofile` | [.zshrc](.zshrc), [.zprofile](.zprofile) |
+| `~/.tmux.conf` | [.tmux.conf](.tmux.conf) |
+| `~/.gitconfig` | [.gitconfig](.gitconfig) (includes `~/.gitconfig.local`) |
+| `~/.config/nvim` | [.config/nvim](.config/nvim) |
+| `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` | [.config/ghostty/config.ghostty](.config/ghostty/config.ghostty) |
+
+Because they are links, editing a config (Cmd+, in Ghostty, `<leader>fc` in nvim) edits this repo. Commit and push, then `git pull` on other machines.
+Updating nvim plugins rewrites `.config/nvim/lazy-lock.json`; commit it so every machine gets the same versions.
+
+## Per-machine settings (not in git)
+
+| File | For |
+|------|-----|
+| `~/.zshrc.local` | Work aliases, tokens, extra PATH entries |
+| `~/.zprofile.local` | Login settings, e.g. `export NO_TMUX=1` to stop auto-starting tmux |
+| `~/.gitconfig.local` | `user.name`, `user.email`, `user.signingkey`, `safe.directory` |
+
+## Other files
+
+- `bin/cheat`: the `cheat` command (also `Ctrl+B` then `Shift+K` in tmux).
+- `scripts/nvim-bootstrap.lua`: installs Treesitter parsers and Mason tools in headless nvim.
+- `.bashrc`, `.bash_profile`, `git-prompt.sh`, `.vimrc`, `.vimrc.local`, `.vim/`, `legacy/nvim-coc/`: the old bash / Vim / coc.nvim setup. Kept for reference; `install.sh` does not install them.

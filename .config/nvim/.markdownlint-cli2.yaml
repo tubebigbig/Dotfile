@@ -1,0 +1,4 @@
+# LazyVim 的 Markdown 檢查規則（由 lua/plugins/ide.lua 透過 --config 傳給 markdownlint-cli2）
+config:
+  # 行長度限制：文件、表格、網址常超過 80 字，關掉以免整份檔案都是警告
+  MD013: false

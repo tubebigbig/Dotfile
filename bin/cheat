@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# 快捷鍵總覽（Dotfile repo 的 CHEATSHEET.md）
+#   cheat             用 nvim 唯讀開啟（/ 搜尋、q 離開）
+#   cheat <關鍵字>    只列出符合的行和所屬章節，例如：cheat claude、cheat split、cheat diff
+# tmux 裡也可以按 Ctrl+B 然後 Shift+K 用浮動視窗開
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+SHEET="$DOTFILES/CHEATSHEET.md"
+[[ -f "$SHEET" ]] || { echo "cheat: $SHEET not found" >&2; exit 1; }
+
+if [[ $# -gt 0 ]]; then
+  query="$(printf '%s' "$*" | tr '[:upper:]' '[:lower:]')"
+  if ! awk -v q="$query" '
+    /^#/ { head = $0; shown = 0; next }
+    index(tolower($0), q) {
+      if (!shown) { printf "\n%s\n", head; shown = 1 }
+      print
+      found = 1
+    }
+    END { exit found ? 0 : 1 }
+  ' "$SHEET"; then
+    echo "cheat: nothing matches \"$*\"" >&2
+    exit 1
+  fi
+  exit 0
+fi
+
+if command -v nvim >/dev/null 2>&1; then
+  exec nvim -R -c 'nnoremap <buffer> q <cmd>qa!<cr>' -- "$SHEET"
+fi
+exec less -R "$SHEET"

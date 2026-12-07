@@ -16,3 +16,9 @@ Thumbs.db
 # Temp ignore Dockerfile and docker-compose file
 Dockerfile
 docker-compose.yml
+
+# 每台電腦自己的設定（~/.zshrc.local 等），不小心放進 repo 也不會被 commit
+*.local
+
+# nvim 拼字字典的編譯檔（zg 加字時產生）
+.config/nvim/spell/*.spl
